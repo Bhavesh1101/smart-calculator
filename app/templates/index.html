@@ -1,1 +1,68 @@
-<!-- Calculator page. Built in the UI phase. -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Calculator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+  <main class="app">
+    <section class="calculator" aria-label="Calculator">
+      <header class="topbar">
+        <h1>Smart Calculator</h1>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch theme">Dark</button>
+      </header>
+
+      <div class="display" aria-live="polite">
+        <div id="expression" class="expression">0</div>
+        <div id="result" class="result"></div>
+      </div>
+
+      <div id="keypad" class="keypad">
+        <button class="key fn" data-action="clear" type="button">AC</button>
+        <button class="key op" data-value="(" type="button">(</button>
+        <button class="key op" data-value=")" type="button">)</button>
+        <button class="key fn" data-action="delete" type="button" aria-label="Delete last character">DEL</button>
+
+        <button class="key fn" data-action="reciprocal" type="button" aria-label="Reciprocal">1/x</button>
+        <button class="key fn" data-action="square" type="button" aria-label="Square">x&sup2;</button>
+        <button class="key fn" data-value="sqrt(" type="button" aria-label="Square root">&radic;</button>
+        <button class="key op" data-value="/" type="button" aria-label="Divide">&divide;</button>
+
+        <button class="key" data-value="7" type="button">7</button>
+        <button class="key" data-value="8" type="button">8</button>
+        <button class="key" data-value="9" type="button">9</button>
+        <button class="key op" data-value="*" type="button" aria-label="Multiply">&times;</button>
+
+        <button class="key" data-value="4" type="button">4</button>
+        <button class="key" data-value="5" type="button">5</button>
+        <button class="key" data-value="6" type="button">6</button>
+        <button class="key op" data-value="-" type="button" aria-label="Subtract">&minus;</button>
+
+        <button class="key" data-value="1" type="button">1</button>
+        <button class="key" data-value="2" type="button">2</button>
+        <button class="key" data-value="3" type="button">3</button>
+        <button class="key op" data-value="+" type="button" aria-label="Add">+</button>
+
+        <button class="key" data-value="0" type="button">0</button>
+        <button class="key" data-value="." type="button">.</button>
+        <button class="key fn" data-value="%" type="button" aria-label="Percent">%</button>
+        <button class="key fn" data-value="^" type="button" aria-label="Power">x<sup>y</sup></button>
+
+        <button class="key equals" data-action="equals" type="button">=</button>
+      </div>
+    </section>
+
+    <aside class="history" aria-label="History">
+      <div class="history-head">
+        <h2>History</h2>
+        <button id="clear-history" class="icon-btn" type="button">Clear</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+      <p id="history-empty" class="history-empty">No calculations yet.</p>
+    </aside>
+  </main>
+</body>
+</html>
